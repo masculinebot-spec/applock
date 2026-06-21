@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AppLock</string>
+    <string name="accessibility_service_description">Watches which app is in the foreground so AppLock can show the unlock screen for apps you have locked.</string>
+</resources>
