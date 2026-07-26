@@ -1,53 +1,73 @@
-# AppLock — book-QR app locker
+# AppLock
 
-Locks the apps you choose. Opening a locked app pops a camera screen that only
-unlocks (for a duration you set, e.g. 7 minutes) when it scans a QR code you
-stick inside a real book.
+AppLock is an Android app that lets you protect selected apps with a QR-code-based unlock system. Instead of using a standard password or PIN, you place a secret QR code inside a book or notebook and scan it from the phone camera when you want to open a locked app.
 
-## How to build & install (one-time setup, ~10 minutes)
+## What the app does
 
-1. Install **Android Studio** (free, from developer.android.com) if you don't
-   have it.
-2. Open Android Studio → **Open** → select this `AppLock` folder.
-3. Let it sync (first time it downloads Gradle/dependencies — needs internet,
-   takes a few minutes).
-4. Plug your Android phone into your computer via USB, enable
-   **Developer Options → USB Debugging** on the phone (Settings → About
-   phone → tap "Build number" 7 times, then Settings → Developer options →
-   USB debugging).
-5. In Android Studio, pick your phone from the device dropdown and hit
-   **Run ▶**. The app installs directly onto your phone.
+When you enable AppLock and choose apps to protect, the app watches for those apps to be opened. If a locked app is launched, AppLock intercepts it and shows a lock screen that requires a QR scan to continue.
 
-   (Alternative: Build → Build Bundle(s)/APK(s) → Build APK(s), then copy the
-   generated `app-debug.apk` to your phone and install it manually if you'd
-   rather not use a USB cable each time.)
+The flow is:
 
-## How to set it up on your phone
+1. You generate or enter a secret value.
+2. AppLock turns that secret into a QR code.
+3. You print or save that QR code and place it somewhere physical, such as inside a book.
+4. When a protected app is launched, AppLock opens a camera view.
+5. Scanning the correct QR code unlocks that app for a set amount of time.
 
-1. Open **AppLock**.
-2. Tap **Enable Accessibility Permission** → find "AppLock" in the list →
-   turn it on. (This is what lets it detect when a locked app opens. It only
-   reads which app is in the foreground — nothing else.)
-3. Tap **Save Secret / Generate QR** (leave the text box blank to
-   auto-generate a random code, or type your own). A QR image appears.
-4. Screenshot that QR code, print it (or just keep the screenshot somewhere
-   you can pull up quickly), and stick/tape it inside your chosen book.
-5. Set your **unlock duration** in minutes (5–10, or whatever you like) and
-   tap Save.
-6. Scroll down, check the boxes for the apps you want locked, tap
-   **Save Locked Apps**.
+## Main features
 
-Done. Now opening any of those apps shows the lock screen until you scan the
-QR in your book.
+- Lock selected apps from a list of installed apps
+- Generate a custom or random secret and display it as a QR code
+- Use the phone camera to scan the QR code and unlock temporarily
+- Set an unlock duration in minutes
+- Keep everything local on the device with no server or account required
 
-## Notes / limitations
+## How it works internally
 
-- Needs Accessibility permission — Android will show a generic warning about
-  this being a powerful permission; that's normal for any app-locker, it's
-  just how Android lets an app see which app is in the foreground.
-- Works fully offline after install — no servers, no accounts, your secret
-  never leaves the phone.
-- If you ever lose the QR, just open AppLock and generate a new one (this
-  immediately replaces the old code).
-- The camera only needs a clear, well-lit shot of the QR — doesn't need to be
-  perfectly framed.
+The app combines three pieces:
+
+- An Accessibility Service that detects when a chosen app is opened
+- A lock screen activity that opens the camera and scans for a QR code
+- Shared preferences that store the secret, lock list, unlock duration, and temporary unlock timers
+
+## Requirements
+
+- Android device with a camera
+- Accessibility permission enabled for AppLock
+- Camera permission granted
+- Android 8.0+ (minimum SDK 26)
+
+## Build and install
+
+1. Install Android Studio from the official Android developer site.
+2. Open Android Studio and choose Open, then select the AppLock project folder.
+3. Let Gradle sync complete.
+4. Connect an Android phone via USB and enable USB debugging.
+5. Select the device in Android Studio and click Run.
+
+You can also build an APK from Build → Build Bundle(s)/APK(s) → Build APK(s) if you want to install it manually.
+
+## Setup on your phone
+
+1. Open AppLock.
+2. Tap Enable Accessibility Permission and turn on AppLock in the Accessibility settings.
+3. Generate a secret or enter your own text. AppLock will show it as a QR code.
+4. Save a screenshot or printout of the QR code and place it in a book or notebook.
+5. Set an unlock duration in minutes.
+6. Select the apps you want to lock and save the list.
+
+After that, opening any protected app will bring up the lock screen until the QR code is scanned successfully.
+
+## Notes and limitations
+
+- The app needs Accessibility permission because it must detect when a protected app is opened.
+- Android will show a warning about this permission; that is normal for an app locker.
+- The QR code is only checked locally on the phone.
+- If you lose the QR code, generate a new one from the app.
+- The camera scan works best with a clear, bright image of the QR code.
+
+## Project structure
+
+- app/src/main/java/com/personal/applock: core app logic for the main screen, lock screen, accessibility service, and preferences
+- app/src/main/res/layout: the main UI and lock-screen layouts
+- app/src/main/AndroidManifest.xml: app permissions, activities, and accessibility service registration
